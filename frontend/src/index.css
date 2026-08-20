@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body[data-theme="dark"] {
+  --colors-text: hsl(0, 0%, 100%);
+  --colors-bg: hsl(207, 26%, 17%);
+  --colors-ui-base: hsl(209, 23%, 22%);
+  --shadow: rgba(245, 245, 245, 0.2) 0 0 8px;
+  --colors-border: hsl(0, 0%, 30%);
+  --colors-input-bg: hsl(209, 23%, 28%);
+}
+body[data-theme="light"] {
+  --colors-text: hsl(200, 15%, 8%);
+  --colors-bg: hsl(0, 0%, 98%);
+  --colors-ui-base: hsl(0, 0%, 100%);
+  --shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  --colors-border: hsl(0, 0%, 80%);
+  --colors-input-bg: hsl(0, 0%, 100%);
+}
+body {
+  --colors-text: hsl(200, 15%, 8%);
+  --colors-bg: hsl(0, 0%, 98%);
+  --colors-ui-base: hsl(0, 0%, 100%);
+  --shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  --colors-border: hsl(0, 0%, 80%);
+  --colors-input-bg: hsl(0, 0%, 100%);
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--colors-text);
+  background-color: var(--colors-bg);
+  transition: background-color 0.2s, color 0.2s;
+}
+/* Все поля ввода — явный цвет текста и фона */
+input,
+textarea,
+select {
+  color: var(--colors-text, #000000);
+  background-color: var(--colors-input-bg, #ffffff);
+  border-color: var(--colors-border, #cccccc);
+}
+
+/* Поле пароля — маскировка точками */
+input[type="password"] {
+  -webkit-text-security: disc !important;
+}
+
+/* Плейсхолдеры — тоже видимые */
+input::placeholder,
+textarea::placeholder {
+  color: var(--colors-text, #666666);
+  opacity: 0.6;
+}
